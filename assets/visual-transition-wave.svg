@@ -1,0 +1,20 @@
+<svg width="900" height="720" viewBox="0 0 900 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="720" rx="38" fill="#0B0711"/>
+  <rect width="900" height="720" rx="38" fill="url(#bg)"/>
+  <path d="M60 518C166 442 254 438 356 518C458 598 556 598 672 506C744 448 798 414 840 392V638H60V518Z" fill="url(#wave)"/>
+  <path d="M64 434C182 334 270 334 372 430C474 526 560 534 676 436C740 382 792 354 840 334" stroke="rgba(255,255,255,0.84)" stroke-width="10" stroke-linecap="round"/>
+  <rect x="94" y="92" width="712" height="536" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="126" y="128" width="188" height="16" rx="8" fill="rgba(255,255,255,0.8)"/>
+  <rect x="126" y="160" width="268" height="46" rx="23" fill="rgba(255,255,255,0.08)"/>
+  <defs>
+    <linearGradient id="bg" x1="84" y1="46" x2="828" y2="658" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12081A"/>
+      <stop offset="1" stop-color="#0C1021"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="112" y1="340" x2="760" y2="626" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4FCF" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#8D5BFF" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#4DE8D9" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+</svg>

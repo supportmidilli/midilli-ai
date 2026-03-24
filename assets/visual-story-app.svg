@@ -1,0 +1,26 @@
+<svg width="900" height="720" viewBox="0 0 900 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="720" rx="38" fill="#0A0A16"/>
+  <rect width="900" height="720" rx="38" fill="url(#bg)"/>
+  <ellipse cx="180" cy="142" rx="190" ry="130" fill="#4DE8D9" fill-opacity="0.24"/>
+  <ellipse cx="680" cy="214" rx="250" ry="150" fill="#8D5BFF" fill-opacity="0.26"/>
+  <rect x="72" y="82" width="756" height="556" rx="28" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.11)"/>
+  <rect x="108" y="118" width="202" height="484" rx="26" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.09)"/>
+  <rect x="342" y="118" width="452" height="128" rx="26" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.09)"/>
+  <rect x="342" y="278" width="212" height="324" rx="26" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.09)"/>
+  <rect x="582" y="278" width="212" height="324" rx="26" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.09)"/>
+  <rect x="138" y="156" width="142" height="14" rx="7" fill="rgba(255,255,255,0.82)"/>
+  <rect x="138" y="188" width="142" height="218" rx="22" fill="url(#card)"/>
+  <rect x="138" y="430" width="142" height="36" rx="18" fill="rgba(255,255,255,0.1)"/>
+  <path d="M398 348C452 304 505 304 556 348" stroke="#FF4FCF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M638 348C692 304 745 304 796 348" stroke="#4DE8D9" stroke-width="10" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="860" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1326"/>
+      <stop offset="1" stop-color="#12081D"/>
+    </linearGradient>
+    <linearGradient id="card" x1="146" y1="198" x2="286" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4DE8D9"/>
+      <stop offset="1" stop-color="#8D5BFF"/>
+    </linearGradient>
+  </defs>
+</svg>
