@@ -37,17 +37,17 @@
           <button class="icon-button text-button" aria-label="Open quick actions">Menu</button>
         </div>
 
-        <button class="primary-action">New Generate</button>
+        <button class="primary-action" id="newGenerateButton">New Generate</button>
 
         <nav class="sidebar-nav" aria-label="Primary navigation">
-          <a href="#" class="nav-link active">Home</a>
-          <a href="#" class="nav-link">Explore</a>
-          <a href="#" class="nav-link">Assets</a>
-          <a href="#" class="nav-link">AI Video</a>
-          <a href="#" class="nav-link">AI Image</a>
-          <a href="#" class="nav-link">AI Agent</a>
-          <a href="#" class="nav-link">Apps</a>
-          <a href="#" class="nav-link">Effects / Tools</a>
+          <a href="#creationEngine" class="nav-link active" data-scroll-target="creationEngine">Home</a>
+          <a href="#featuredSection" class="nav-link" data-scroll-target="featuredSection">Explore</a>
+          <a href="#toolsSection" class="nav-link" data-scroll-target="toolsSection">Assets</a>
+          <a href="#motionSection" class="nav-link" data-scroll-target="motionSection" data-family-target="motion">AI Video</a>
+          <a href="#modelsSection" class="nav-link" data-scroll-target="modelsSection" data-family-target="models">AI Image</a>
+          <a href="#featuredSection" class="nav-link" data-scroll-target="featuredSection" data-family-target="all">AI Agent</a>
+          <a href="#appsSection" class="nav-link" data-scroll-target="appsSection" data-family-target="apps">Apps</a>
+          <a href="#effectsSection" class="nav-link" data-scroll-target="effectsSection" data-family-target="tools">Effects / Tools</a>
         </nav>
 
         <section class="sidebar-section">
@@ -77,31 +77,47 @@
       <main class="main-content">
         <header class="topbar reveal" data-reveal="up">
           <div class="topbar-title">
-            <p class="page-kicker">Product Interface / Discovery + Creation</p>
+            <p class="page-kicker">Create faster with MIDILLI</p>
             <h1>MIDILLI Workspace</h1>
           </div>
 
-          <div class="topbar-actions">
-            <nav class="topnav glass-panel" aria-label="Feature families" id="topNav">
-              <button class="topnav-link active" data-family="all">Mimic</button>
-              <button class="topnav-link" data-family="apps">Apps</button>
-              <button class="topnav-link" data-family="transitions">Transitions</button>
-              <button class="topnav-link" data-family="motion">Motion</button>
-              <button class="topnav-link" data-family="effects">Visual Effects</button>
-              <button class="topnav-link" data-family="camera">Camera Control</button>
-              <button class="topnav-link" data-family="models">Models</button>
-              <button class="topnav-link" data-family="tools">Tools</button>
-            </nav>
-
-            <button class="primary-button top-cta">Generate</button>
-          </div>
+          <nav class="topnav glass-panel" aria-label="Feature families" id="topNav">
+            <button class="topnav-link active" data-family="all">Mimic</button>
+            <button class="topnav-link" data-family="apps">Apps</button>
+            <button class="topnav-link" data-family="transitions">Transitions</button>
+            <button class="topnav-link" data-family="motion">Motion</button>
+            <button class="topnav-link" data-family="effects">Visual Effects</button>
+            <button class="topnav-link" data-family="camera">Camera Control</button>
+            <button class="topnav-link" data-family="models">Models</button>
+            <button class="topnav-link" data-family="tools">Tools</button>
+          </nav>
         </header>
 
-        <section class="creation-engine glass-panel reveal" data-reveal="up">
+        <section class="creation-engine glass-panel reveal" data-reveal="up" id="creationEngine">
           <div class="section-head">
-            <div>
-              <p class="panel-kicker">Creation Engine</p>
-              <h2>Start with an idea, then shape the output.</h2>
+            <div class="creation-headline">
+              <p class="panel-kicker">Idea To Output Flow</p>
+              <h2>Never start from a blank page.</h2>
+              <p class="creation-subcopy">Build the idea, let MIDILLI interpret it, preview the direction, then generate and refine with control.</p>
+            </div>
+          </div>
+
+          <div class="flow-strip glass-subpanel">
+            <div class="flow-step is-active">
+              <span>1</span>
+              <strong>Input idea</strong>
+            </div>
+            <div class="flow-step">
+              <span>2</span>
+              <strong>System interprets</strong>
+            </div>
+            <div class="flow-step">
+              <span>3</span>
+              <strong>Generate</strong>
+            </div>
+            <div class="flow-step">
+              <span>4</span>
+              <strong>Refine</strong>
             </div>
           </div>
 
@@ -111,6 +127,34 @@
                 <span>Idea Input</span>
                 <textarea id="ideaInput" placeholder="Describe the content you want MIDILLI to generate..."></textarea>
               </label>
+
+              <section class="prompt-builder glass-subpanel">
+                <div class="builder-head">
+                  <strong>Prompt Builder</strong>
+                  <span>No empty states</span>
+                </div>
+                <div class="builder-grid">
+                  <button class="builder-block" data-builder="subject">Subject</button>
+                  <button class="builder-block" data-builder="style">Style</button>
+                  <button class="builder-block" data-builder="lighting">Lighting</button>
+                  <button class="builder-block" data-builder="mood">Mood</button>
+                </div>
+                <div class="builder-suggestions" id="builderSuggestions"></div>
+              </section>
+
+              <section class="example-prompts">
+                <div class="builder-head">
+                  <strong>Example Prompts</strong>
+                  <span>Ready to use</span>
+                </div>
+                <div class="example-list" id="examplePrompts">
+                  <button class="example-chip">Luxury product video for a matte black perfume bottle on reflective stone, dramatic rim light, slow camera orbit.</button>
+                  <button class="example-chip">Editorial portrait of a creative founder, soft window light, premium skin detail, calm cinematic mood.</button>
+                  <button class="example-chip">Minimal brand animation for a fashion launch, liquid transitions, glossy surfaces, pink and purple palette.</button>
+                  <button class="example-chip">High-end coffee campaign still life, warm morning light, textured materials, realistic steam and depth.</button>
+                  <button class="example-chip">Futuristic app teaser video, clean UI panels, ambient glow, controlled motion, premium product narrative.</button>
+                </div>
+              </section>
 
               <div class="creation-controls">
                 <div class="control-group">
@@ -165,31 +209,148 @@
                 </div>
               </div>
 
-              <div class="control-actions">
-                <button class="primary-button">Generate</button>
+              <div class="adaptive-panel glass-subpanel" id="adaptivePanel">
+                <div class="builder-head">
+                  <strong>Intent Aware Controls</strong>
+                  <span>Changes with your prompt</span>
+                </div>
+                <div class="adaptive-groups">
+                  <div class="adaptive-group" data-intent-group="video">
+                    <span class="control-label">Motion Controls</span>
+                    <div class="control-row">
+                      <button class="pill-button">Camera Move</button>
+                      <button class="pill-button">Speed</button>
+                      <button class="pill-button">Frame Energy</button>
+                    </div>
+                  </div>
+                  <div class="adaptive-group" data-intent-group="product">
+                    <span class="control-label">Product Controls</span>
+                    <div class="control-row">
+                      <button class="pill-button">Material Finish</button>
+                      <button class="pill-button">Surface Reflection</button>
+                      <button class="pill-button">Studio Light</button>
+                    </div>
+                  </div>
+                  <div class="adaptive-group" data-intent-group="portrait">
+                    <span class="control-label">Portrait Controls</span>
+                    <div class="control-row">
+                      <button class="pill-button">Face Detail</button>
+                      <button class="pill-button">Skin Texture</button>
+                      <button class="pill-button">Eye Focus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="advanced-toggle-row">
+                <button class="secondary-button" id="advancedToggle">Refine / Advanced</button>
+              </div>
+
+              <div class="advanced-panel glass-subpanel" id="advancedPanel" hidden>
+                <div class="builder-head">
+                  <strong>Advanced Settings</strong>
+                  <span>Progressive disclosure</span>
+                </div>
+                <div class="slider-grid">
+                  <label class="slider-field">
+                    <span>Style Strength</span>
+                    <input type="range" min="0" max="100" value="72" />
+                  </label>
+                  <label class="slider-field">
+                    <span>Detail</span>
+                    <input type="range" min="0" max="100" value="66" />
+                  </label>
+                  <label class="slider-field">
+                    <span>Variation</span>
+                    <input type="range" min="0" max="100" value="48" />
+                  </label>
+                  <label class="slider-field">
+                    <span>Motion</span>
+                    <input type="range" min="0" max="100" value="54" />
+                  </label>
+                </div>
+              </div>
+
+              <section class="prediction-panel glass-subpanel" id="predictionPanel">
+                <div class="builder-head">
+                  <strong>Interpretation Preview</strong>
+                  <span>Agency gap reduced</span>
+                </div>
+                <div class="prediction-copy">
+                  <p id="interpretationText">MIDILLI will interpret your prompt here before generation.</p>
+                  <div class="concept-tags" id="conceptTags">
+                    <span class="tag-chip is-active">Subject</span>
+                    <span class="tag-chip">Style</span>
+                    <span class="tag-chip">Mood</span>
+                  </div>
+                  <div class="refinement-list" id="refinementList">
+                    <button class="refine-chip">Add a clearer subject</button>
+                    <button class="refine-chip">Specify style direction</button>
+                    <button class="refine-chip">Define lighting mood</button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="control-actions control-actions-primary">
+                <button class="primary-button generate-main">Generate</button>
                 <button class="secondary-button">Save Setup</button>
               </div>
             </div>
 
             <aside class="engine-summary glass-subpanel">
-              <img class="summary-visual" src="assets/hero-showcase.svg" alt="MIDILLI workspace visual overview" />
-              <span class="summary-label">Ready State</span>
-              <h3>Build content from one control surface.</h3>
-              <ul class="summary-list">
-                <li>Input your idea</li>
-                <li>Pick output mode</li>
-                <li>Choose model + parameters</li>
-                <li>Generate and continue exploring</li>
-              </ul>
+              <div class="builder-head">
+                <strong>Live Preview</strong>
+                <span>Before you commit</span>
+              </div>
+              <div class="preview-stage">
+                <div class="preview-main glass-subpanel">
+                  <img class="summary-visual" id="previewImage" src="assets/hero-showcase.svg" alt="MIDILLI workspace visual overview" />
+                  <div class="preview-meta">
+                    <span class="ai-badge">AI Generated Preview</span>
+                    <span class="confidence-badge" id="confidenceBadge">Confidence: medium</span>
+                    <span class="model-badge" id="modelBadge">Model: Midilli Core 4</span>
+                  </div>
+                </div>
+                <div class="preview-thumbs">
+                  <button class="preview-thumb glass-subpanel is-active"><img src="assets/visual-prompt-director.svg" alt="Preview example one" /></button>
+                  <button class="preview-thumb glass-subpanel"><img src="assets/visual-story-app.svg" alt="Preview example two" /></button>
+                  <button class="preview-thumb glass-subpanel"><img src="assets/visual-model-stack.svg" alt="Preview example three" /></button>
+                </div>
+                <div class="comparison-strip glass-subpanel">
+                  <div>
+                    <span>Before</span>
+                    <strong>Prompt only</strong>
+                  </div>
+                  <div>
+                    <span>After</span>
+                    <strong>Structured output direction</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="builder-head">
+                <strong>Refine After Generate</strong>
+                <span>Productive friction</span>
+              </div>
+              <div class="refinement-list">
+                <button class="refine-chip">More realistic</button>
+                <button class="refine-chip">More dramatic</button>
+                <button class="refine-chip">More minimal</button>
+              </div>
+              <div class="control-row remix-row">
+                <button class="secondary-button">Remix</button>
+                <button class="secondary-button">Enhance</button>
+                <button class="secondary-button">Change style</button>
+              </div>
             </aside>
           </div>
         </section>
 
-        <section class="discovery-section glass-panel reveal" data-reveal="up" data-family-section="featured">
+        <section class="discovery-section glass-panel reveal" data-reveal="up" data-family-section="featured" id="featuredSection">
           <div class="section-head">
             <div>
-              <p class="panel-kicker">Featured</p>
-              <h2>Highlighted capabilities</h2>
+              <p class="panel-kicker">Explore Remix Share</p>
+              <h2>Remix-based discovery loop</h2>
             </div>
             <button class="section-link">View more</button>
           </div>
@@ -230,7 +391,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="apps">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="apps" id="appsSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Apps</p>
@@ -278,7 +439,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="transitions">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="transitions" id="transitionsSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Transitions</p>
@@ -322,7 +483,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="motion">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="motion" id="motionSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Motion</p>
@@ -357,7 +518,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="effects">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="effects" id="effectsSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Visual Effects</p>
@@ -396,7 +557,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="camera">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="camera" id="cameraSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Camera Control</p>
@@ -412,7 +573,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="models">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="models" id="modelsSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Models</p>
@@ -428,7 +589,7 @@
           </div>
         </section>
 
-        <section class="discovery-section reveal" data-reveal="up" data-family-section="tools">
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="tools" id="toolsSection">
           <div class="section-head">
             <div>
               <p class="panel-kicker">Tools</p>
