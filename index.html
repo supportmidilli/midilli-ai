@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIDILLI | Product Interface</title>
+    <meta
+      name="description"
+      content="MIDILLI is a modular content discovery and generation platform for AI video, image, apps, and tools."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-layer layer-one"></span>
+      <span class="ambient-layer layer-two"></span>
+      <span class="ambient-layer layer-three"></span>
+      <span class="ambient-noise"></span>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar glass-panel reveal" data-reveal="left">
+        <div class="sidebar-top">
+          <a class="brand" href="#">
+            <span class="brand-mark">M</span>
+            <span class="brand-copy">
+              <strong>MIDILLI</strong>
+              <small>Content engine</small>
+            </span>
+          </a>
+          <button class="icon-button" aria-label="Open quick actions">+</button>
+        </div>
+
+        <button class="primary-action">New Generate</button>
+
+        <nav class="sidebar-nav" aria-label="Primary navigation">
+          <a href="#" class="nav-link active"><span class="nav-icon">H</span>Home</a>
+          <a href="#" class="nav-link"><span class="nav-icon">E</span>Explore</a>
+          <a href="#" class="nav-link"><span class="nav-icon">A</span>Assets</a>
+          <a href="#" class="nav-link"><span class="nav-icon">V</span>AI Video</a>
+          <a href="#" class="nav-link"><span class="nav-icon">I</span>AI Image</a>
+          <a href="#" class="nav-link"><span class="nav-icon">G</span>AI Agent</a>
+          <a href="#" class="nav-link"><span class="nav-icon">P</span>Apps</a>
+          <a href="#" class="nav-link"><span class="nav-icon">T</span>Effects / Tools</a>
+        </nav>
+
+        <section class="sidebar-section">
+          <p class="sidebar-title">Workspace</p>
+          <a href="#" class="mini-link">Saved stacks</a>
+          <a href="#" class="mini-link">Recent generations</a>
+          <a href="#" class="mini-link">Shared outputs</a>
+        </section>
+
+        <section class="sidebar-section recent-list">
+          <p class="sidebar-title">Quick Access</p>
+          <a href="#" class="mini-link">Video campaigns</a>
+          <a href="#" class="mini-link">Image remix</a>
+          <a href="#" class="mini-link">Camera presets</a>
+          <a href="#" class="mini-link muted">Manage categories</a>
+        </section>
+
+        <div class="sidebar-user glass-subpanel">
+          <div class="avatar">T</div>
+          <div>
+            <strong>@TUNA-456b</strong>
+            <span>281 credits available</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar reveal" data-reveal="up">
+          <div class="topbar-title">
+            <p class="page-kicker">Product Interface / Discovery + Creation</p>
+            <h1>MIDILLI Workspace</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <nav class="topnav glass-panel" aria-label="Feature families" id="topNav">
+              <button class="topnav-link active" data-family="all">Mimic</button>
+              <button class="topnav-link" data-family="apps">Apps</button>
+              <button class="topnav-link" data-family="transitions">Transitions</button>
+              <button class="topnav-link" data-family="motion">Motion</button>
+              <button class="topnav-link" data-family="effects">Visual Effects</button>
+              <button class="topnav-link" data-family="camera">Camera Control</button>
+              <button class="topnav-link" data-family="models">Models</button>
+              <button class="topnav-link" data-family="tools">Tools</button>
+            </nav>
+
+            <button class="primary-button top-cta">Generate</button>
+          </div>
+        </header>
+
+        <section class="creation-engine glass-panel reveal" data-reveal="up">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Creation Engine</p>
+              <h2>Start with an idea, then shape the output.</h2>
+            </div>
+          </div>
+
+          <div class="creation-layout">
+            <div class="creation-box glass-subpanel">
+              <label class="prompt-input">
+                <span>Idea Input</span>
+                <textarea id="ideaInput" placeholder="Describe the content you want MIDILLI to generate..."></textarea>
+              </label>
+
+              <div class="creation-controls">
+                <div class="control-group">
+                  <span class="control-label">Generation Type</span>
+                  <div class="control-row" id="generationType">
+                    <button class="pill-button active" data-value="text">Text</button>
+                    <button class="pill-button" data-value="image">Image</button>
+                    <button class="pill-button" data-value="video">Video</button>
+                  </div>
+                </div>
+
+                <div class="control-grid">
+                  <label class="control-field">
+                    <span>Model</span>
+                    <select id="modelSelect">
+                      <option>Midilli Core 4</option>
+                      <option>Motion Studio XL</option>
+                      <option>Visual Agent Pro</option>
+                      <option>Image Craft Ultra</option>
+                    </select>
+                  </label>
+
+                  <label class="control-field">
+                    <span>Duration</span>
+                    <select id="durationSelect">
+                      <option>5 sec</option>
+                      <option>10 sec</option>
+                      <option>15 sec</option>
+                      <option>30 sec</option>
+                    </select>
+                  </label>
+
+                  <label class="control-field">
+                    <span>Format</span>
+                    <select id="formatSelect">
+                      <option>MP4</option>
+                      <option>MOV</option>
+                      <option>PNG Sequence</option>
+                      <option>JPEG</option>
+                    </select>
+                  </label>
+
+                  <label class="control-field">
+                    <span>Ratio</span>
+                    <select id="ratioSelect">
+                      <option>16:9</option>
+                      <option>9:16</option>
+                      <option>1:1</option>
+                      <option>4:5</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-actions">
+                <button class="primary-button">Generate</button>
+                <button class="secondary-button">Save Setup</button>
+              </div>
+            </div>
+
+            <aside class="engine-summary glass-subpanel">
+              <span class="summary-label">Ready State</span>
+              <h3>Build content from one control surface.</h3>
+              <ul class="summary-list">
+                <li>Input your idea</li>
+                <li>Pick output mode</li>
+                <li>Choose model + parameters</li>
+                <li>Generate and continue exploring</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="discovery-section glass-panel reveal" data-reveal="up" data-family-section="featured">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Featured</p>
+              <h2>Highlighted capabilities</h2>
+            </div>
+            <button class="section-link">View more</button>
+          </div>
+
+          <div class="agent-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="featured tools effects">
+              <div class="agent-thumb coral">
+                <span class="thumb-badge">Featured</span>
+                <div class="thumb-scene">
+                  <div class="portrait dark"></div>
+                  <div class="floating-card youtube"></div>
+                  <div class="floating-card stats"></div>
+                  <div class="floating-card play"></div>
+                </div>
+              </div>
+              <h3>Prompt Director</h3>
+              <p>Shape cinematic prompts, pacing, and output structure from one card.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="featured apps video">
+              <div class="agent-thumb cyan">
+                <div class="thumb-scene">
+                  <div class="portrait visor"></div>
+                  <div class="floating-card vertical"></div>
+                  <div class="floating-card lens"></div>
+                </div>
+              </div>
+              <h3>Story App Builder</h3>
+              <p>Turn a brief into modular social-first video workflows.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="featured models image">
+              <div class="agent-thumb amber">
+                <div class="thumb-scene">
+                  <div class="portrait explorer"></div>
+                  <div class="floating-card relic"></div>
+                  <div class="floating-card map"></div>
+                </div>
+              </div>
+              <h3>Visual Model Stack</h3>
+              <p>Discover model-ready presets for premium image generation.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="featured camera motion">
+              <div class="agent-thumb gold">
+                <div class="thumb-scene">
+                  <div class="portrait jacket"></div>
+                  <div class="floating-card product-grid"></div>
+                  <div class="floating-card sale"></div>
+                </div>
+              </div>
+              <h3>Camera Motion Control</h3>
+              <p>Launch guided moves, reveals, and tracking behavior faster.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="apps">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Apps</p>
+              <h2>Tool ecosystems for creation flows</h2>
+            </div>
+            <div class="section-tabs">
+              <button class="mini-tab active">All</button>
+              <button class="mini-tab">Editing</button>
+              <button class="mini-tab">Publishing</button>
+            </div>
+          </div>
+
+          <div class="agent-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="apps social">
+              <div class="agent-thumb magenta">
+                <div class="thumb-scene">
+                  <div class="portrait pink"></div>
+                  <div class="floating-card chart"></div>
+                  <div class="floating-card notes"></div>
+                </div>
+              </div>
+              <h3>Slide Workflow</h3>
+              <p>Organize branded presentation scenes and output-ready modules.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="apps video">
+              <div class="agent-thumb electric">
+                <div class="thumb-scene">
+                  <div class="portrait shades"></div>
+                  <div class="floating-card feed"></div>
+                  <div class="floating-card badge"></div>
+                </div>
+              </div>
+              <h3>Shorts Publisher</h3>
+              <p>Create, revise, and export short-form campaigns at scale.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="apps companion">
+              <div class="agent-thumb rose">
+                <div class="thumb-scene">
+                  <div class="mascot onion"></div>
+                  <div class="floating-card sparkle"></div>
+                </div>
+              </div>
+              <h3>Content Companion</h3>
+              <p>Support recurring ideation and modular content planning.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="apps design">
+              <div class="agent-thumb midnight">
+                <div class="thumb-scene text-scene neon-text">
+                  <span>SONO</span>
+                  <small>PROMPTER</small>
+                </div>
+              </div>
+              <h3>Music Prompt App</h3>
+              <p>Generate campaign directions built around sound-first concepts.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="transitions">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Transitions</p>
+              <h2>Bridge scenes with reusable transition cards</h2>
+            </div>
+            <button class="section-link">View more</button>
+          </div>
+
+          <div class="agent-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="transitions video">
+              <div class="agent-thumb mono">
+                <div class="thumb-scene yin-yang-scene">
+                  <div class="yin-yang"></div>
+                </div>
+              </div>
+              <h3>Transition Guru</h3>
+              <p>Layer dramatic cuts, wipes, and modular scene changes.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="transitions motion">
+              <div class="agent-thumb violet">
+                <div class="thumb-scene">
+                  <div class="portrait clear-glasses"></div>
+                  <div class="floating-card frame"></div>
+                  <div class="floating-card studio"></div>
+                </div>
+              </div>
+              <h3>Frame Shift</h3>
+              <p>Move between angles with consistent visual continuity.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="transitions camera">
+              <div class="agent-thumb purple">
+                <div class="thumb-scene">
+                  <div class="portrait idol"></div>
+                  <div class="ring"></div>
+                  <div class="floating-card loop"></div>
+                </div>
+              </div>
+              <h3>Loop Entry</h3>
+              <p>Use looping motion and camera handoff presets in one system.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="transitions tools">
+              <div class="agent-thumb ocean">
+                <div class="thumb-scene text-scene">
+                  <span>iHOLLYWOOD</span>
+                </div>
+              </div>
+              <h3>Cut Sequencer</h3>
+              <p>Build pacing arcs and scene transitions from card modules.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="motion">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Motion</p>
+              <h2>Movement-first tools and behavior templates</h2>
+            </div>
+          </div>
+
+          <div class="agent-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="motion video">
+              <div class="agent-thumb neon">
+                <div class="thumb-scene">
+                  <div class="portrait white-glasses"></div>
+                  <div class="floating-card fashion"></div>
+                  <div class="floating-card flash"></div>
+                </div>
+              </div>
+              <h3>Runway Motion</h3>
+              <p>Transform static fashion images into dynamic movement systems.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="motion design">
+              <div class="agent-thumb seafoam">
+                <div class="thumb-scene text-scene serif-text">
+                  <span>Seedream</span>
+                </div>
+              </div>
+              <h3>Editorial Motion</h3>
+              <p>Develop polished scene choreography for visual storytelling.</p>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="motion tools">
+              <div class="agent-thumb sunset">
+                <div class="thumb-scene">
+                  <div class="portrait flyer"></div>
+                  <div class="floating-card poster"></div>
+                  <div class="floating-card sticker"></div>
+                </div>
+              </div>
+              <h3>Promo Motion Kit</h3>
+              <p>Combine posters, overlays, and animated timing blocks.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="effects">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Visual Effects</p>
+              <h2>Layered effects for advanced output control</h2>
+            </div>
+          </div>
+
+          <div class="agent-grid compact-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="effects tools">
+              <div class="effect-card-copy">
+                <h3>Glow Layers</h3>
+                <p>Add modular lighting passes and atmosphere overlays.</p>
+              </div>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="effects tools">
+              <div class="effect-card-copy">
+                <h3>Texture Mix</h3>
+                <p>Introduce surface noise, grain, and controlled texture depth.</p>
+              </div>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="effects camera">
+              <div class="effect-card-copy">
+                <h3>Lens Diffusion</h3>
+                <p>Soften highlights and lens bloom without losing structure.</p>
+              </div>
+            </article>
+
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="effects models">
+              <div class="effect-card-copy">
+                <h3>Depth Layers</h3>
+                <p>Create environmental separation and premium dimensionality.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="camera">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Camera Control</p>
+              <h2>Operate movement, angle, and shot behavior</h2>
+            </div>
+          </div>
+
+          <div class="agent-grid compact-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="camera video"><div class="effect-card-copy"><h3>Dolly In</h3><p>Push the viewer into hero moments with guided motion control.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="camera video"><div class="effect-card-copy"><h3>Orbit Move</h3><p>Wrap around subjects with stable cinematic control.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="camera tools"><div class="effect-card-copy"><h3>Focus Pull</h3><p>Shift attention across planes using modular focus presets.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="camera motion"><div class="effect-card-copy"><h3>Handheld Drift</h3><p>Apply subtle energy for more natural movement behavior.</p></div></article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="models">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Models</p>
+              <h2>Advanced video and image model access</h2>
+            </div>
+          </div>
+
+          <div class="agent-grid compact-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="models video"><div class="effect-card-copy"><h3>Midilli Core 4</h3><p>General-purpose generation for balanced quality and speed.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="models image"><div class="effect-card-copy"><h3>Image Craft Ultra</h3><p>High-fidelity still image generation for product and brand work.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="models motion"><div class="effect-card-copy"><h3>Motion Studio XL</h3><p>Built for movement-heavy output and transition-aware scenes.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="models tools"><div class="effect-card-copy"><h3>Agent Orchestrator</h3><p>Route prompts across modular tools and output stages.</p></div></article>
+          </div>
+        </section>
+
+        <section class="discovery-section reveal" data-reveal="up" data-family-section="tools">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Tools</p>
+              <h2>Supporting capabilities for production workflows</h2>
+            </div>
+          </div>
+
+          <div class="agent-grid compact-grid">
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="tools image"><div class="effect-card-copy"><h3>Image Upscale</h3><p>Prepare sharp final assets for delivery and review.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="tools video"><div class="effect-card-copy"><h3>Clip Extend</h3><p>Continue shots while preserving overall pacing and structure.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="tools assets"><div class="effect-card-copy"><h3>Asset Organizer</h3><p>Keep outputs grouped inside reusable creative collections.</p></div></article>
+            <article class="agent-card glass-panel reveal" data-reveal="up" data-tags="tools agent"><div class="effect-card-copy"><h3>Template Library</h3><p>Reuse prompt and control patterns across multiple categories.</p></div></article>
+          </div>
+        </section>
+
+        <section class="faq-section glass-panel reveal" data-reveal="up">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">FAQ</p>
+              <h2>Product questions answered inline</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item glass-subpanel">
+              <button class="faq-question" aria-expanded="false">
+                <span>How do I start generating content?</span>
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Use the creation engine at the top of the page, choose generation type, model, and parameters, then start from the main generate action.</p>
+              </div>
+            </article>
+
+            <article class="faq-item glass-subpanel">
+              <button class="faq-question" aria-expanded="false">
+                <span>Can I explore tools before generating?</span>
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Yes. The feed is built for continuous discovery so you can browse sections, inspect cards, and return to generation without leaving the system.</p>
+              </div>
+            </article>
+
+            <article class="faq-item glass-subpanel">
+              <button class="faq-question" aria-expanded="false">
+                <span>How does the platform scale with new features?</span>
+                <span class="faq-toggle">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>New categories fit into the top navigation, new tools appear as reusable cards, and additional sections can be inserted into the discovery feed without breaking the layout.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tags-section glass-panel reveal" data-reveal="up">
+          <div class="section-head">
+            <div>
+              <p class="panel-kicker">Discovery Tags</p>
+              <h2>Jump through capability shortcuts</h2>
+            </div>
+          </div>
+
+          <div class="tag-list" id="tagList">
+            <button class="tag-chip" data-tag="video">Video</button>
+            <button class="tag-chip" data-tag="image">Image</button>
+            <button class="tag-chip" data-tag="animation">Animation</button>
+            <button class="tag-chip" data-tag="motion">Motion</button>
+            <button class="tag-chip" data-tag="effects">Effects</button>
+            <button class="tag-chip" data-tag="camera">Camera</button>
+            <button class="tag-chip" data-tag="models">Models</button>
+            <button class="tag-chip" data-tag="tools">Tools</button>
+            <button class="tag-chip" data-tag="apps">Apps</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+      <div class="auth-backdrop" id="authBackdrop"></div>
+      <section class="auth-dialog glass-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="auth-close" id="authClose" aria-label="Close dialog">x</button>
+        <div class="auth-copy">
+          <p class="auth-kicker">Continue</p>
+          <h2 id="authTitle">Open this capability in MIDILLI</h2>
+          <p>Use this action to continue into generation, open the tool surface, or save the item to your workflow.</p>
+        </div>
+
+        <form class="auth-form">
+          <label>
+            Email
+            <input type="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            Password
+            <input type="password" placeholder="Enter your password" />
+          </label>
+          <button type="button" class="auth-submit">Continue</button>
+          <button type="button" class="auth-alt">Continue with Google</button>
+          <p class="auth-note">By continuing, you agree to create or sign in to your MIDILLI account.</p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
